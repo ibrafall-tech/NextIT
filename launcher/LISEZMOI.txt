@@ -1,0 +1,33 @@
+NexIT 3.0.0 : Inventaire · Contrôle · Suivi
+La maîtrise de votre parc informatique.
+
+INSTALLER
+  1. Extrayez toute l'archive (clic droit sur NexIT.zip, puis « Extraire tout »).
+  2. Dans le dossier extrait, double-cliquez sur NexIT.exe.
+  3. Répondez « Oui » : NexIT s'installe pour votre compte Windows (sans droits
+     d'administrateur), l'icône NexIT apparaît sur le Bureau et NexIT s'ouvre.
+  Le dossier extrait peut ensuite être supprimé.
+
+  Rien d'autre à installer : le moteur Node.js est fourni dans app\runtime.
+
+  Si Windows affiche « Windows a protégé votre ordinateur » : cliquez sur
+  « Informations complémentaires », puis « Exécuter quand même ». Ce message
+  apparaît car NexIT n'est pas signé par un certificat d'éditeur.
+
+UTILISER
+  Double-cliquez sur l'icône NexIT du Bureau. NexIT s'ouvre dans sa propre fenêtre.
+  Pour quitter : bouton d'arrêt en bas du menu de NexIT, ou clic droit sur
+  l'icône NexIT près de l'horloge, puis « Quitter NexIT ».
+
+DONNÉES
+  %LOCALAPPDATA%\NexIT\data : base (inventaire.db), sauvegardes quotidiennes
+  (sauvegardes\) et journal (nexit.log). Elles restent sur cet ordinateur.
+
+STRICTEMENT LOCAL
+  NexIT ne répond qu'à cet ordinateur (127.0.0.1). Aucun autre poste ne peut s'y
+  connecter, aucun port n'est ouvert sur le réseau, aucune connexion à GLPI : les
+  échanges avec GLPI se font par fichiers (CSV, Excel).
+
+DÉSINSTALLER
+  Paramètres Windows > Applications > Applications installées > NexIT.
+  Vos données sont conservées.

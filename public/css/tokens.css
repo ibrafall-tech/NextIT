@@ -1,0 +1,141 @@
+/* NexIT : jetons du système de design.
+   Toutes les couleurs, dimensions, ombres et durées de l'interface sont définies ici et seulement ici.
+   Thème unique, clair : « Pétrole ». Fond gris très clair légèrement froid, surfaces blanches,
+   texte encre, action et sélection en pétrole ; l'orange du logo reste la signature de la marque.
+   Documentation : docs/INTERFACE.md. */
+
+:root {
+  /* ---------- Surfaces */
+  --color-paper: #F4F6F6;           /* fond de l'application */
+  --color-bg: #F4F6F6;
+  --color-surface: #FFFFFF;         /* blocs, listes, fenêtres */
+  --color-surface-muted: #F0F3F3;   /* survols, en-têtes de groupe */
+  --color-surface-sunk: #E9EEEE;    /* pistes de barres, zones en creux */
+  --color-overlay: rgba(16, 32, 36, .42);
+
+  /* ---------- Textes */
+  --color-text-primary: #16262B;
+  --color-text-secondary: #43545A;  /* ≈ 7,5:1 sur blanc : lisible en petit, même en plein jour */
+  --color-text-muted: #43545A;
+  --color-text-faint: #7E8C90;      /* uniquement pour des repères non textuels (chevrons) */
+  --color-on-strong: #FFFFFF;
+
+  /* ---------- Action et sélection : pétrole */
+  --color-accent: #0B6B74;
+  --color-accent-hover: #08565E;
+  --color-accent-press: #064950;
+  --color-accent-subtle: #E2EFEF;   /* fond d'un élément sélectionné */
+  --color-accent-soft: #F0F7F7;     /* survol d'un élément sélectionnable */
+  --color-accent-text: #0A6670;     /* liens, onglet actif */
+  --color-on-accent: #FFFFFF;
+  --color-action: var(--color-accent);
+  --color-action-hover: var(--color-accent-hover);
+  --color-on-action: #FFFFFF;
+  --color-focus: #0B6B74;
+
+  /* ---------- Bordures et filets */
+  --color-border: #DCE3E4;
+  --color-border-strong: #C5D0D2;
+  --color-hair: #E6EBEC;
+  --color-hair-strong: #D3DCDE;
+
+  /* ---------- États métier : couleur vive (points, barres), fond clair, texte foncé (≥ 4,5:1) */
+  --state-ok: #2E9B4E;     --state-ok-soft: #E6F4EA;     --state-ok-text: #1D7238;      /* conforme, en production */
+  --state-warn: #E08A00;   --state-warn-soft: #FDF1DC;   --state-warn-text: #8A5600;    /* écart, réparation */
+  --state-bad: #D9433F;    --state-bad-soft: #FCE9E8;    --state-bad-text: #AD2A27;     /* introuvable, panne */
+  --state-stock: #8456A8;  --state-stock-soft: #F2EBF8;  --state-stock-text: #6C3F90;   /* stock, découvert */
+  --state-off: #8C989B;    --state-off-soft: #EEF1F2;    --state-off-text: #56676C;     /* réformé, reporté */
+  --state-total: #0B6B74;  --state-total-soft: #E2EFEF;  --state-total-text: #0A6670;
+  --color-success: var(--state-ok-text);   --color-success-soft: var(--state-ok-soft);
+  --color-warning: var(--state-warn-text); --color-warning-soft: var(--state-warn-soft);
+  --color-danger: var(--state-bad-text);   --color-danger-soft: var(--state-bad-soft);
+  --color-neutral: #56676C;  --color-neutral-soft: #EEF1F2;  --color-neutral-light: var(--state-off);
+
+  /* ---------- Marque : l'orange du logo, uniquement pour la signature « IT » */
+  --color-brand: #F4772E;
+
+  /* ---------- Graphiques */
+  --color-chart-1: #0B6B74;
+  --color-chart-2: #7FA6AA;
+  --color-chart-3: #B5C9CB;
+  --color-chart-4: #D3DFE0;
+  --color-chart-5: #E6EDEE;
+
+  /* ---------- Menu latéral */
+  --side-bg: var(--color-surface);
+  --side-ink: var(--color-text-secondary);
+  --side-strong: var(--color-text-primary);
+  --side-muted: var(--color-text-muted);
+  --side-hover-bg: var(--color-surface-muted);
+  --side-active-bg: var(--color-accent-subtle);
+  --side-active-ink: var(--color-accent-text);
+  --side-line: var(--color-border);
+
+  /* ---------- Ombres (très discrètes : la profondeur vient d'abord des bordures) */
+  --color-shadow: #16262B;
+  --shadow-xs: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%, transparent), 0 2px 8px -4px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+  --shadow-md: 0 12px 32px -12px color-mix(in srgb, var(--color-shadow) 26%, transparent);
+  --shadow-lg: 0 24px 56px -16px color-mix(in srgb, var(--color-shadow) 32%, transparent);
+
+  /* ---------- Rayons */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* ---------- Espacements (base 4 px) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+
+  /* ---------- Typographie */
+  --font: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --mono: 'Plex Mono', Consolas, monospace;
+  --fs-title: 26px;
+  --fs-section: 15px;
+  --fs-body: 14px;
+  --fs-meta: 12.5px;
+  --fs-kicker: 12.5px;
+  --fw-regular: 500; --fw-medium: 600; --fw-semibold: 650; --fw-bold: 700;
+
+  /* ---------- Composants */
+  --h-control: 40px;
+  --h-control-sm: 32px;
+  --h-control-lg: 48px;
+  --h-top: 64px;           /* barre de navigation */
+  --h-bottom: 0px;         /* onglets du bas (téléphone) */
+  --rail-width: 64px;
+  --side-width: 236px;
+  --content-max: 1320px;
+
+  /* ---------- Mouvement */
+  --dur-fast: .12s;
+  --dur: .2s;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* ---------- Anciens noms, conservés pour les feuilles existantes (ne pas en créer de nouveaux) */
+  --card: var(--color-surface);
+  --soft: var(--color-surface-muted);
+  --line: var(--color-border);
+  --line-2: var(--color-border-strong);
+  --ink: var(--color-text-primary);
+  --ink-2: var(--color-text-secondary);
+  --ink-3: var(--color-text-muted);
+  --primary: var(--color-accent-text);
+  --primary-2: var(--color-accent-hover);
+  --primary-soft: var(--color-accent-subtle);
+  --on-primary: var(--color-on-accent);
+  --green: var(--color-success);   --green-soft: var(--color-success-soft);
+  --red: var(--color-danger);      --red-soft: var(--color-danger-soft);
+  --orange: var(--color-warning);  --orange-soft: var(--color-warning-soft);  --orange-ink: var(--color-warning);
+  --violet: var(--color-neutral);  --violet-soft: var(--color-neutral-soft);
+  --stock: var(--color-neutral);
+  --grey: var(--color-neutral-light);  --grey-soft: var(--color-neutral-soft);
+  --chart-1: var(--color-chart-1); --chart-2: var(--color-chart-2); --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4); --chart-5: var(--color-chart-5);
+  --art-1: var(--color-accent-subtle); --art-2: var(--color-accent); --art-3: var(--color-text-primary); --art-4: var(--color-chart-3);
+  --radius: var(--radius-lg);
+  --gap: var(--space-4);
+  --sp-1: var(--space-1); --sp-2: var(--space-2); --sp-3: var(--space-3); --sp-4: var(--space-4); --sp-5: var(--space-6);
+}

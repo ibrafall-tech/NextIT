@@ -1,0 +1,4 @@
+Polices distribuées sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+- Manrope (manrope.woff2) : Mikhail Sharanda
+- IBM Plex Mono (plex-mono-*.woff2) : IBM Corp.
+Fichiers issus des paquets @fontsource, sous-ensemble latin.

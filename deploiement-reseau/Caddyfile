@@ -1,0 +1,15 @@
+# Proxy HTTPS devant NexIT.
+# Sur un réseau interne, « tls internal » crée un certificat signé par l'autorité locale de Caddy
+# (à installer une fois sur les postes, ou remplacez-le par le certificat de votre entreprise :
+#   tls /chemin/cert.pem /chemin/cle.pem).
+{$NEXIT_HOTE} {
+	tls internal
+	encode zstd gzip
+	reverse_proxy nexit:41730
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+	}
+}

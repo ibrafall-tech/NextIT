@@ -1,0 +1,15 @@
+.git
+node_modules
+data
+dist
+runtime
+launcher
+docs
+tests
+exemples
+*.db
+*.csv
+*.zip
+.env
+deploiement-reseau/.env
+deploiement-reseau/secrets

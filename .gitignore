@@ -1,0 +1,30 @@
+# Dépendances et moteur Node.js embarqué (récupérés à la construction du zip)
+node_modules/
+runtime/
+
+# Données : jamais dans le dépôt (bases, sauvegardes, journaux)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Exports et imports réels (GLPI, classeurs) : seules les données de démonstration sont versionnées
+*.csv
+*.slk
+!exemples/*.csv
+
+# Configuration locale et secrets
+.env
+deploiement-reseau/.env
+deploiement-reseau/secrets/
+
+# Archives produites
+dist/
+*.zip
+
+# Divers
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

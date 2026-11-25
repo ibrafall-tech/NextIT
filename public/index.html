@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>NexIT</title>
+  <meta name="description" content="NexIT : l'inventaire physique de votre parc informatique. Inventaire · Contrôle · Suivi.">
+  <meta name="application-name" content="NexIT">
+  <link rel="icon" href="favicon.ico?v=circuit" sizes="16x16 32x32 48x48 256x256">
+  <link rel="icon" href="logo.svg?v=circuit" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone-256.png?v=circuit">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/views/inv.js">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/nexit.css">
+  <script>
+    // Avant le premier rendu : navigation par le menu déroulant du logo (pas de barre du haut).
+    document.documentElement.classList.add('nav-auto');
+  </script>
+</head>
+<body>
+  <div class="nx-shell">
+    <header class="nx-top" id="top">
+      <nav class="nx-nav" id="nav" aria-label="Navigation principale"></nav>
+      <div class="nx-top-right">
+        <nav class="nx-nav" id="tools" aria-label="Paramètres"></nav>
+        <button id="profile" type="button"><span class="nx-ic" id="who-ic"></span><span class="nx-lbl" id="who-label"></span><i class="health-dot" id="health" aria-hidden="true"></i></button>
+        <button id="quit" type="button" aria-label="Quitter NexIT" data-tip="Quitter NexIT"><span class="nx-ic" id="quit-ic"></span><span class="nx-lbl">Quitter NexIT</span></button>
+      </div>
+    </header>
+    <button class="nx-handle" id="nav-handle" type="button" aria-label="Afficher le menu"></button>
+    <button class="nx-gsearch" id="gsearch" type="button" aria-label="Rechercher un équipement (/ ou Ctrl+K)" data-tip="Rechercher un équipement (/ ou Ctrl+K)"></button>
+    <main id="main" class="nx-main" tabindex="-1"></main>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

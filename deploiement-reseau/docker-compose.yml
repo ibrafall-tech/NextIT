@@ -1,0 +1,48 @@
+# NexIT, édition réseau : le serveur NexIT et un proxy HTTPS (Caddy) devant.
+#   1. cp .env.exemple .env   puis renseignez NEXIT_SECRET et le nom du serveur
+#   2. mkdir secrets && npm run mot-de-passe -- awa >> secrets/comptes   (une ligne par compte)
+#   3. docker compose up -d --build
+# Les postes ouvrent ensuite https://<NEXIT_HOTE>/
+services:
+  nexit:
+    build:
+      context: ..
+      dockerfile: deploiement-reseau/Dockerfile
+    restart: unless-stopped
+    environment:
+      NEXIT_MODE: reseau
+      NEXIT_SECRET: ${NEXIT_SECRET:?NEXIT_SECRET doit être défini dans .env}
+      NEXIT_COMPTES_FICHIER: /run/secrets/comptes
+      NEXIT_COOKIE_SECURE: "1"
+      NEXIT_DERRIERE_PROXY: "1"
+      NEXIT_SESSION_HEURES: ${NEXIT_SESSION_HEURES:-12}
+      BACKUP_KEEP: ${BACKUP_KEEP:-30}
+    secrets:
+      - comptes
+    volumes:
+      - nexit-donnees:/data
+    # Pas de port publié : seul le proxy joint NexIT.
+    expose:
+      - "41730"
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - nexit
+    environment:
+      NEXIT_HOTE: ${NEXIT_HOTE:-nexit.local}
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-donnees:/data
+
+secrets:
+  comptes:
+    file: ./secrets/comptes
+
+volumes:
+  nexit-donnees:
+  caddy-donnees:

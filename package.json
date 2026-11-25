@@ -1,0 +1,26 @@
+{
+  "name": "nexit",
+  "version": "3.1.0",
+  "description": "NexIT : inventaire physique du parc informatique à côté de GLPI (campagnes, contrôle sur le terrain, écarts, doublons, exports). Local par défaut, édition réseau en option.",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test tests/",
+    "demo": "node scripts/demo.js",
+    "captures": "node scripts/captures.js",
+    "mot-de-passe": "node scripts/mot-de-passe.js",
+    "package": "node scripts/package-zip.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "compression": "^1.8.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
